@@ -10,6 +10,7 @@ import FaqSection from "../components/FaqSection";
 import { multiUnitFaq } from "../lib/faqs";
 import ProjectGrid from "../components/ProjectGrid";
 import JsonLd from "../components/JsonLd";
+import IncludedTimeline from "../components/IncludedTimeline";
 import { multiUnitProjects } from "../lib/portfolio-data";
 import { SITE_URL, SITE_NAME } from "../lib/site";
 
@@ -83,21 +84,7 @@ export default function MultiUnitPage() {
         </p>
       </section>
 
-      <section className="border-y border-cream-300 bg-cream-100 px-6 py-20">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="mb-10 font-heading text-xl font-bold sm:text-2xl">
-            What&apos;s included
-          </h2>
-          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {included.map((item) => (
-              <li key={item} className="flex gap-3 text-sm text-ink/70">
-                <span className="text-accent">—</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <IncludedTimeline steps={included} />
 
       <section className="mx-auto w-full max-w-4xl px-6 py-24">
         <h2 className="mb-12 font-heading text-2xl font-bold">

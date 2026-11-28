@@ -13,6 +13,7 @@ import { customHomesFaq } from "../lib/faqs";
 import ProjectGrid from "../components/ProjectGrid";
 import JsonLd from "../components/JsonLd";
 import VideoSpot from "../components/VideoSpot";
+import IncludedSteps from "../components/IncludedSteps";
 import { forgottenCostsVideo } from "../lib/videos";
 import { customHomeProjects } from "../lib/portfolio-data";
 import { SITE_URL, SITE_NAME } from "../lib/site";
@@ -39,7 +40,7 @@ const included = [
   "Preliminary design concepts and refinement",
   "Material and feature planning",
   "Construction drawings",
-  "Optional 3D renderings",
+  { label: "3D renderings", optional: true },
   "Full permitting process, submission, and municipal coordination",
   "Ongoing support through construction",
 ];
@@ -78,21 +79,7 @@ export default function CustomHomesPage() {
         </p>
       </section>
 
-      <section className="border-y border-cream-300 bg-cream-100 px-6 py-20">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="mb-10 font-heading text-xl font-bold sm:text-2xl">
-            What&apos;s included
-          </h2>
-          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {included.map((item) => (
-              <li key={item} className="flex gap-3 text-sm text-ink/70">
-                <span className="text-accent">—</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <IncludedSteps steps={included} />
 
       <CalculatorCta variant="banner" />
 

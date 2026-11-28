@@ -11,6 +11,8 @@ import { renovationsFaq } from "../lib/faqs";
 import ProjectGrid from "../components/ProjectGrid";
 import JsonLd from "../components/JsonLd";
 import VideoSpot from "../components/VideoSpot";
+import IncludedSteps from "../components/IncludedSteps";
+import ProjectTypeTiles from "../components/ProjectTypeTiles";
 import { renovationOneHomeVideo } from "../lib/videos";
 import { renovationProjects } from "../lib/portfolio-data";
 import { SITE_URL, SITE_NAME } from "../lib/site";
@@ -42,12 +44,29 @@ const included = [
 ];
 
 const projectTypes = [
-  "Kitchen and interior renovations",
-  "Home additions (expanding livable space)",
-  "Garage additions",
-  "New exterior additions",
-  "Multi-generational / secondary suite additions",
-  "Structural updates tied to a renovation",
+  {
+    label: "Kitchen and interior renovations",
+    image: "/images/portfolio/renovations-1.jpg",
+    alt: "Renovated white kitchen with brass hardware and a farmhouse sink",
+  },
+  {
+    label: "Home additions (expanding livable space)",
+    image: "/images/portfolio/renovations-28.jpg",
+    alt: "Home addition with large black-framed windows looking onto a snowy yard",
+  },
+  {
+    label: "Garage additions",
+    image: "/images/portfolio/renovations-35.jpg",
+    alt: "Rendering of a two-storey home with grey siding and an attached garage",
+  },
+  {
+    label: "New exterior additions",
+    image: "/images/portfolio/renovations-32.jpg",
+    alt: "Rendering of a beachfront home with a glass-enclosed timber pergola",
+  },
+  // No picture clearly shows these two yet.
+  { label: "Multi-generational / secondary suite additions" },
+  { label: "Structural updates tied to a renovation" },
 ];
 
 export default function RenovationsPage() {
@@ -82,33 +101,9 @@ export default function RenovationsPage() {
         <VideoSpot {...renovationOneHomeVideo} label="Watch · Renovations and additions" />
       </section>
 
-      <section className="border-y border-cream-300 bg-cream-100 px-6 py-20">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="mb-10 font-heading text-xl font-bold sm:text-2xl">
-            What&apos;s included
-          </h2>
-          <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {included.map((item) => (
-              <li key={item} className="flex gap-3 text-sm text-ink/70">
-                <span className="text-accent">—</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <IncludedSteps steps={included} bookingTile />
 
-      <section className="mx-auto w-full max-w-3xl px-6 py-24">
-        <h2 className="mb-10 font-heading text-2xl font-bold">Common project types</h2>
-        <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
-          {projectTypes.map((item) => (
-            <li key={item} className="flex gap-3 text-sm text-ink/70">
-              <span className="text-accent">—</span>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <ProjectTypeTiles heading="Common project types" tiles={projectTypes} />
 
       <section className="border-y border-cream-300 bg-cream-100 px-6 py-24">
         <div className="mx-auto w-full max-w-5xl">
