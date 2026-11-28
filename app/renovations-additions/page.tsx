@@ -64,9 +64,6 @@ const projectTypes = [
     image: "/images/portfolio/renovations-32.jpg",
     alt: "Rendering of a beachfront home with a glass-enclosed timber pergola",
   },
-  // No picture clearly shows these two yet.
-  { label: "Multi-generational / secondary suite additions" },
-  { label: "Structural updates tied to a renovation" },
 ];
 
 export default function RenovationsPage() {
