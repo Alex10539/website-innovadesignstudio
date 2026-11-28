@@ -18,10 +18,10 @@ export default function PortfolioPage() {
       <PageHero
         title="Our Work"
         subtitle="Custom homes, multi-unit developments, and renovations across Atlantic Canada."
-        image="/images/portfolio/renovations-32.jpg"
+        image="/images/portfolio/custom-homes-36.jpg"
         tall
-        imagePosition="center 62%"
-        imageAlt="Beachfront home with a dark gabled roof and a glass-enclosed timber pergola"
+        imagePosition="55% 78%"
+        imageAlt="Back of a custom home with a timber-framed gable, raised deck, walkout lower level, and dark metal roof"
       />
       <section className="mx-auto w-full max-w-5xl px-6 py-14">
         <PortfolioGrid />
