@@ -10,6 +10,8 @@ import FaqSection from "../components/FaqSection";
 import { renovationsFaq } from "../lib/faqs";
 import ProjectGrid from "../components/ProjectGrid";
 import JsonLd from "../components/JsonLd";
+import VideoSpot from "../components/VideoSpot";
+import { renovationOneHomeVideo } from "../lib/videos";
 import { renovationProjects } from "../lib/portfolio-data";
 import { SITE_URL, SITE_NAME } from "../lib/site";
 
@@ -74,6 +76,10 @@ export default function RenovationsPage() {
           you have — so the project you&apos;re excited about stays that way from start
           to finish.
         </p>
+      </section>
+
+      <section className="mx-auto w-full max-w-4xl px-6 pb-24">
+        <VideoSpot {...renovationOneHomeVideo} label="Watch · Renovations and additions" />
       </section>
 
       <section className="border-y border-cream-300 bg-cream-100 px-6 py-20">

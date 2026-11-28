@@ -12,6 +12,8 @@ import FaqSection from "../components/FaqSection";
 import { customHomesFaq } from "../lib/faqs";
 import ProjectGrid from "../components/ProjectGrid";
 import JsonLd from "../components/JsonLd";
+import VideoSpot from "../components/VideoSpot";
+import { forgottenCostsVideo } from "../lib/videos";
 import { customHomeProjects } from "../lib/portfolio-data";
 import { SITE_URL, SITE_NAME } from "../lib/site";
 
@@ -93,6 +95,10 @@ export default function CustomHomesPage() {
       </section>
 
       <CalculatorCta variant="banner" />
+
+      <section className="mx-auto w-full max-w-4xl px-6 pt-24">
+        <VideoSpot {...forgottenCostsVideo} label="Watch · Planning your budget" />
+      </section>
 
       <section className="mx-auto w-full max-w-5xl px-6 py-24">
         <h2 className="mb-10 font-heading text-2xl font-bold">Recent projects</h2>
