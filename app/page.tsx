@@ -66,6 +66,8 @@ export default function Home() {
         <video
           className="absolute inset-0 h-full w-full object-cover"
           src="/videos/hero.mp4"
+          // First frame, shown while the video loads. Replace it together with the video.
+          poster="/videos/hero-poster.jpg"
           autoPlay
           muted
           loop
