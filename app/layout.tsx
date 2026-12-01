@@ -3,7 +3,15 @@ import { Rubik, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import JsonLd from "./components/JsonLd";
 import Tracking from "./components/Tracking";
-import { SITE_URL, SITE_NAME, SITE_PHONE, SITE_EMAIL, GTM_ID } from "./lib/site";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_PHONE,
+  SITE_EMAIL,
+  GTM_ID,
+  INSTAGRAM_URL,
+  FACEBOOK_URL,
+} from "./lib/site";
 
 // Tag Manager only loads in production builds, so running the site on a computer (next dev)
 // never sends test visits or test events to the real Google Analytics.
@@ -36,6 +44,11 @@ export const metadata: Metadata = {
   title: "Custom Home Designer in Moncton, Saint John & Fredericton, NB | Innova Design Studio",
   description:
     "Custom homes, multi-unit buildings, and renovations designed in Moncton, Dieppe, Riverview, Shediac, Saint John, and Fredericton, NB. Permit-ready design from Innova Design Studio. Book a free consult.",
+  // What shows when a link is shared. Next.js fills in each page's own title and description.
+  // Pictures are the opengraph-image.jpg files (this folder is the default; some pages have their own).
+  // A page that sets its own `openGraph` replaces this whole block, so repeat these fields there.
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_CA", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 const localBusinessJsonLd = {
@@ -61,6 +74,7 @@ const localBusinessJsonLd = {
     addressCountry: "CA",
   },
   priceRange: "$$",
+  sameAs: [INSTAGRAM_URL, FACEBOOK_URL],
 };
 
 export default function RootLayout({
