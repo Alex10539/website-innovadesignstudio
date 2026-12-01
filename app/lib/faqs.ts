@@ -21,7 +21,7 @@ export const customHomesFaq: Faq[] = [
   },
   {
     q: "Do you design in Saint John and Fredericton, or only Moncton?",
-    a: "We design in Moncton, Dieppe, Riverview, Shediac, Saint John, and Fredericton, and across New Brunswick and Atlantic Canada. We are based in the Greater Moncton area and work across the province.",
+    a: "We design in Moncton, Dieppe, Riverview, Shediac, Saint John, and [Fredericton](/custom-homes-fredericton), and across New Brunswick and Atlantic Canada. We are based in the Greater Moncton area and work across the province.",
   },
   {
     q: "What is the difference between a residential designer and an architect?",

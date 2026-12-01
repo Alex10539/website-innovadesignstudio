@@ -5,9 +5,10 @@ import { articles } from "./lib/articles";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+  const pages: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; lastModified?: string }[] = [
     { path: "", priority: 1.0, changeFrequency: "weekly" },
     { path: "/custom-homes", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/custom-homes-fredericton", priority: 0.8, changeFrequency: "monthly", lastModified: "2026-12-01" },
     { path: "/multi-unit", priority: 0.9, changeFrequency: "monthly" },
     { path: "/renovations-additions", priority: 0.9, changeFrequency: "monthly" },
     { path: "/portfolio", priority: 0.8, changeFrequency: "weekly" },
@@ -24,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return pages.map((p) => ({
     url: `${SITE_URL}${p.path}`,
-    lastModified: now,
+    lastModified: p.lastModified ?? now,
     changeFrequency: p.changeFrequency,
     priority: p.priority,
   }));
