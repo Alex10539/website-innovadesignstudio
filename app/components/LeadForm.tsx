@@ -80,9 +80,22 @@ export default function LeadForm() {
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <input name="phone" type="tel" placeholder="Phone" className={inputClass} />
-        <input name="region" placeholder="Region (e.g. Moncton, NB)" className={inputClass} />
+        <input name="phone" type="tel" required placeholder="Phone" className={inputClass} />
+        <select
+          name="bestTimeToCall"
+          defaultValue=""
+          aria-label="Best time to call (optional)"
+          className={selectClass}
+        >
+          <option value="" disabled>
+            Best time to call (optional)
+          </option>
+          <option value="Morning">Morning</option>
+          <option value="Afternoon">Afternoon</option>
+          <option value="Evening">Evening</option>
+        </select>
       </div>
+      <input name="region" placeholder="Region (e.g. Moncton, NB)" className={inputClass} />
       <div className="grid gap-4 sm:grid-cols-2">
         <select name="propertyType" required defaultValue="" className={selectClass}>
           <option value="" disabled>
@@ -112,16 +125,16 @@ export default function LeadForm() {
         <input name="timeline" placeholder="Timeline" className={inputClass} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <select name="renderings" required defaultValue="" className={selectClass}>
+        <select name="renderings" defaultValue="" className={selectClass}>
           <option value="" disabled>
-            Looking for 3D renderings?
+            3D renderings? (optional)
           </option>
           <option value="Yes">Yes</option>
           <option value="No">No</option>
         </select>
-        <select name="referralSource" required defaultValue="" className={selectClass}>
+        <select name="referralSource" defaultValue="" className={selectClass}>
           <option value="" disabled>
-            How did you hear about us?
+            How did you hear of us? (optional)
           </option>
           <option value="Referral">Referral</option>
           <option value="Google">Google</option>

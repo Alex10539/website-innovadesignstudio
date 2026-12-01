@@ -33,7 +33,7 @@ const CLOSE_FIELDS = {
 };
 
 // Where the lead came from. Added by the form in the browser, stored inside the portal
-// submission's `data` JSON. They are not used by the email, Close, or Notion steps.
+// submission's `data` JSON and listed in the notification email. Not sent to Close or Notion.
 const ATTRIBUTION_KEYS = [
   "utm_source",
   "utm_medium",
@@ -57,6 +57,7 @@ type LeadData = {
   name?: string;
   email?: string;
   phone?: string;
+  bestTimeToCall?: string;
   region?: string;
   propertyType?: string;
   projectType?: string;
@@ -67,16 +68,28 @@ type LeadData = {
   details?: string;
 };
 
+// Everything in the email table comes from the visitor, so show it as plain text, never as markup.
+function escapeHtml(value: unknown) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 async function sendEmail(data: LeadData) {
   if (!RESEND_API_KEY || LEAD_NOTIFY_EMAILS.length === 0) {
     console.warn("Resend not configured yet; skipping email notification:", data);
     return { skipped: true };
   }
 
+  const source = cleanAttribution(data as Record<string, unknown>);
+
   const rows = [
     ["Name", data.name],
     ["Email", data.email],
     ["Phone", data.phone],
+    ["Best time to call", data.bestTimeToCall],
     ["Region", data.region],
     ["Property type", data.propertyType],
     ["Project type", data.projectType],
@@ -85,9 +98,15 @@ async function sendEmail(data: LeadData) {
     ["Looking for 3D renderings?", data.renderings],
     ["How did you hear about us?", data.referralSource],
     ["Details", data.details],
+    ["Campaign source", source.utm_source],
+    ["Campaign type", source.utm_medium],
+    ["Campaign name", source.utm_campaign],
+    ["Came from Google Ads", source.gclid ? "Yes" : undefined],
+    ["Referring website", source.referrer],
+    ["Form sent from", source.submitted_at_page],
   ]
     .filter(([, v]) => v)
-    .map(([label, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666"><b>${label}</b></td><td style="padding:4px 0">${v}</td></tr>`)
+    .map(([label, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666"><b>${label}</b></td><td style="padding:4px 0">${escapeHtml(v)}</td></tr>`)
     .join("");
 
   const res = await fetch("https://api.resend.com/emails", {
