@@ -134,6 +134,52 @@ export default function CustomHomesSaintJohnPage() {
         </ul>
       </section>
 
+      {/* Permit facts supplied by Alexander, Dec 2026. The city can change these. */}
+      <section className="border-t border-cream-300 bg-cream-100 py-16">
+        <div className="mx-auto w-full max-w-3xl px-6">
+          <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
+            Building in Saint John
+          </h2>
+          <div className="mt-8 space-y-4 leading-relaxed text-ink/80">
+            <p>
+              The City of Saint John issues its own permits. They go through the One Stop
+              Development Shop on the ground floor of City Hall, 15 Market Square.
+            </p>
+            <p>
+              New construction and additions now use one combined Part 9 package, revised
+              October 2026.
+            </p>
+            <p>
+              Contact for permits:{" "}
+              <a
+                href="mailto:onestop@saintjohn.ca"
+                className="font-bold text-ink hover:text-accent"
+              >
+                onestop@saintjohn.ca
+              </a>
+              , phone{" "}
+              <a
+                href="tel:+15066584455"
+                className="whitespace-nowrap font-bold text-ink hover:text-accent"
+              >
+                506-658-4455
+              </a>
+              .
+            </p>
+            <p>
+              Get the details from the source:{" "}
+              <a
+                href="https://saintjohn.ca/en/city-hall/permits-licenses-and-service-requests/renovating-repairs-or-building-something-new/building-new-home-or-renovating-existing-home/new"
+                className="font-bold text-accent underline underline-offset-2 hover:opacity-80"
+              >
+                City of Saint John permits
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-cream-300 bg-cream-50 px-6 py-8">
         <ul className="mx-auto flex max-w-4xl flex-col items-center justify-center gap-8 text-center sm:flex-row sm:gap-16">
           {proof.map((item) => (
