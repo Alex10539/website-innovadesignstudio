@@ -46,6 +46,15 @@ const reasons = [
   "We design for New Brunswick winters and local building practice.",
 ];
 
+// Verified Riverview permit facts (supplied by Alexander). Don't add to them.
+const PLAN360_URL = "https://www.plan360.ca/permits/checklist/new-residential-construction";
+
+const newBuildNeeds = [
+  "A PID and civic address.",
+  "A site plan with setbacks and drainage.",
+  "A full scaled drawing set.",
+];
+
 const proof = [
   { value: "300+", label: "homes delivered" },
   { value: "10+", label: "years designing" },
@@ -132,6 +141,38 @@ export default function CustomHomesRiverviewPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="border-t border-cream-300 bg-cream-100 py-16">
+        <div className="mx-auto w-full max-w-3xl px-6">
+          <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
+            Building in Riverview
+          </h2>
+          <p className="mt-5 leading-relaxed text-ink/70">
+            In Riverview, permits are issued by Plan360, the Southeast Regional Service
+            Commission. They don&apos;t come from the Town of Riverview itself.
+          </p>
+          <p className="mt-4 leading-relaxed text-ink/70">
+            Plan360 has separate checklists for new residential construction and for
+            additions and renovations.
+          </p>
+          <p className="mt-6 font-bold text-ink">A new build needs:</p>
+          <ul className="mt-4 grid gap-6 sm:grid-cols-3">
+            {newBuildNeeds.map((item) => (
+              <li key={item} className="border-t-2 border-ink/10 pt-4 leading-relaxed text-ink/70">
+                {item}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={PLAN360_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-block font-bold text-accent underline underline-offset-2 hover:opacity-80"
+          >
+            Plan360 permits
+          </a>
+        </div>
       </section>
 
       <section className="border-y border-cream-300 bg-cream-50 px-6 py-8">
