@@ -46,6 +46,15 @@ const reasons = [
   "We design for New Brunswick winters and local building practice.",
 ];
 
+// Verified City of Fredericton permit facts (supplied by Alexander). Don't add to them.
+const CITY_PERMITS_URL = "https://www.fredericton.ca/node/1129";
+
+const cityReviews = [
+  { division: "Community Planning", covers: "Zoning, setbacks, heritage, and occupancy." },
+  { division: "Engineering", covers: "Water, sewer, subdivision, and lot grading." },
+  { division: "Building Inspections", covers: "National Building Code compliance." },
+];
+
 const proof = [
   { value: "300+", label: "homes delivered" },
   { value: "10+", label: "years designing" },
@@ -132,6 +141,39 @@ export default function CustomHomesFrederictonPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="border-t border-cream-300 bg-cream-100 px-6 py-16">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
+            Building in Fredericton
+          </h2>
+          <p className="mt-5 leading-relaxed text-ink/70">
+            The City of Fredericton issues its own permits. That&apos;s Development Services
+            / Building Inspections, on the ground floor of City Hall.
+          </p>
+          <p className="mt-4 leading-relaxed text-ink/70">
+            The city site has no standalone checklist for new builds. The city uses an online
+            permit portal, a Building Permit FAQ, and forms.
+          </p>
+          <p className="mt-6 font-bold text-ink">Three city divisions review in parallel:</p>
+          <ul className="mt-4 grid gap-6 sm:grid-cols-3">
+            {cityReviews.map((review) => (
+              <li key={review.division} className="border-t-2 border-ink/10 pt-4">
+                <p className="font-heading font-bold text-ink">{review.division}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink/60">{review.covers}</p>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={CITY_PERMITS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-block font-bold text-accent underline underline-offset-2 hover:opacity-80"
+          >
+            City of Fredericton permits
+          </a>
+        </div>
       </section>
 
       <section className="border-y border-cream-300 bg-cream-50 px-6 py-8">
